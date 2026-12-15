@@ -191,7 +191,7 @@ jobs:
             git lfs pull --include="$INCLUDE"
           fi
 
-      - uses: greenroom-robotics/mise/.github/actions/setup@v8
+      - uses: greenroom-robotics/mise/.github/actions/setup@v9
         id: setup
         with:
           gh-app-client-id: ${{ secrets.gh-app-client-id }}
@@ -224,12 +224,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: greenroom-robotics/mise/.github/actions/recipes-pr@v8
+      - uses: greenroom-robotics/mise/.github/actions/recipes-pr@v9
         with:
           dispatch-sha: ${{ github.sha }}
           package: ${{ inputs.package }}
           package-dir: ${{ inputs.package_dir }}
-          ros-distro: ${{ inputs.ros_distro }}
           lfs-packages: ${{ inputs.lfs_packages }}
           gh-app-client-id: ${{ secrets.gh-app-client-id }}
           gh-app-private-key: ${{ secrets.gh-app-private-key }}
